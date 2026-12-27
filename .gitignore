@@ -13,3 +13,9 @@ skills-lock.json
 # OS files
 .DS_Store
 Thumbs.db
+
+# Reports, assignment PDFs, docs, and generated runtime reports (keep local only)
+*.pdf
+*.docx
+docs/
+data/parking_status_report.txt
