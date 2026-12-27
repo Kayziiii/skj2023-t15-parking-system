@@ -1,0 +1,50 @@
+flowchart TD
+    Start(["Start Program (Show T15 Banner & Auto-Load 12 CSV Records)"]) --> Menu{"Guard Post Action?"}
+
+    Menu -->|"Car Entry"| Val["Validate Plate, Name, Phone, Block & Duplicate"]
+    Val --> ValOK{"Valid & Unique?"}
+    ValOK -->|"No"| ErrEntry["Reject & Show Warning"] --> Refresh
+    ValOK -->|"Yes"| ParkFull{"Parked < 10?"}
+    ParkFull -->|"Yes"| InsBST["BST.insert(car) & Stack.push(ENTRY_PARKED)"] --> Refresh
+    ParkFull -->|"No"| QFull{"Queue < 15?"}
+    QFull -->|"Yes"| EnqQ["Queue.enqueue(car) (Outside Gate FIFO)"] --> Refresh
+    QFull -->|"No"| RejectFull["Turn Away (Park & Queue Both FULL)"] --> Refresh
+
+    Menu -->|"Exit / Delete"| ConfExit{"Confirm Yes / No?"}
+    ConfExit -->|"No"| Refresh
+    ConfExit -->|"Yes"| DelBST["BST.delete(plate) & Calc Fine (>60m = RM50)"]
+    DelBST --> HasWait{"Queue Not Empty?"}
+    HasWait -->|"Yes"| AutoAdm["Queue.dequeue() -> BST.insert()"] --> PushExit["Stack.push(EXIT_OR_DELETE)"] --> Refresh
+    HasWait -->|"No"| PushExit
+
+    Menu -->|"Edit Selected"| ConfEdit{"Confirm Edit?"}
+    ConfEdit -->|"No"| Refresh
+    ConfEdit -->|"Yes"| DoEdit["Save copy() -> Update BST Node -> Stack.push(EDIT)"] --> Refresh
+
+    Menu -->|"Search Plate"| DoSearch["BST.search(plate) O(log n) avg"] --> ShowSearch["Show Parked / Waiting / Not Found"] --> Refresh
+
+    Menu -->|"Undo [Signature Feature]"| StEmpty{"Stack Empty?"}
+    StEmpty -->|"Yes"| ErrUndo["Show: Nothing to Undo"] --> Refresh
+    StEmpty -->|"No"| PopSt["Stack.pop() Last GateAction"]
+    PopSt --> ActType{"Action Type?"}
+    ActType -->|"ENTRY_PARKED"| UndoDel["BST.delete(wrong plate)"]
+    UndoDel --> QCheck{"Queue Not Empty?"}
+    QCheck -->|"Yes"| Cascade["Queue.dequeue() -> BST.insert() (Cascade!)"] --> Refresh
+    QCheck -->|"No"| Refresh
+    ActType -->|"EXIT / EDIT"| Restore["Atomic Restore / requeueFront() (Never >10)"] --> Refresh
+
+    Menu -->|"+30 Min Clock"| AdvClock["Advance Clock -> BST.findOverstays() -> Mark RED RM50"] --> Refresh
+
+    Refresh["Refresh JTable (BST In-Order) & Queue / Stack / Log Panels"] --> Menu
+
+    classDef startend fill:#1C355E,stroke:#0F1E36,stroke-width:2px,color:#FFFFFF
+    classDef decision fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#78350F
+    classDef action fill:#DCFCE7,stroke:#15803D,stroke-width:1.5px,color:#14532D
+    classDef cascade fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+    classDef error fill:#FEE2E2,stroke:#DC2626,stroke-width:1.5px,color:#7F1D1D
+
+    class Start startend
+    class Menu,ValOK,ParkFull,QFull,ConfExit,HasWait,ConfEdit,StEmpty,ActType,QCheck decision
+    class Val,InsBST,EnqQ,DelBST,AutoAdm,PushExit,DoEdit,DoSearch,ShowSearch,AdvClock,Restore,Refresh action
+    class PopSt,UndoDel,Cascade cascade
+    class ErrEntry,RejectFull,ErrUndo error

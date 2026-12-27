@@ -1,0 +1,7 @@
+experiment,data_size,chosen_structure_ms,alternative_ms,speedup_x,notes
+BST_vs_LinearSearch,1000,0.4013,2.3582,5.88,height=21;queries=1000
+BST_vs_LinearSearch,10000,0.6574,31.2432,47.52,height=30;queries=1000
+BST_vs_LinearSearch,100000,0.9590,316.4257,329.96,height=40;queries=1000
+CircularQueue_vs_ArrayListRemove0,1000,0.0121,0.0469,3.89,trials=5
+CircularQueue_vs_ArrayListRemove0,10000,0.0869,2.7648,31.83,trials=5
+CircularQueue_vs_ArrayListRemove0,100000,0.4701,180.1691,383.28,trials=3

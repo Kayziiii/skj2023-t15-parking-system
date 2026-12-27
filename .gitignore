@@ -1,0 +1,15 @@
+# Compiled Java output
+out/
+*.class
+
+# Local AI agent skills & lockfile (do not commit)
+.agents/
+skills-lock.json
+
+# Microsoft Word temp / lock files
+~$*.docx
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db

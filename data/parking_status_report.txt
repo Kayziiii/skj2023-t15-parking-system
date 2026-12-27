@@ -1,0 +1,56 @@
+========================================================================
+SKJ2023 GROUP 10 - TOPIC T15: FACULTY CAR PARK GUARD POST REPORT
+Simulated Clock: 10:30 | Parked: 10/10 | Waiting: 0/15 | Overstays (>1 hr): 3
+========================================================================
+
+1. PARKED VEHICLES (BST In-Order by Plate Number)
+Plate        Driver Name                  Phone          Block/Purpose   In      Time Status        Fine  
+----------------------------------------------------------------------------------------------------
+DT1231       asdasd                       12313131       dsadad          10:30   60 min left        RM0   
+JKL5510      Nur Ain Sofea binti Ismail   017-2239841    DKP 1           10:20   50 min left        RM0   
+KLV9083      Amirul Mukminin bin Hassan   013-5549012    Chancellery     10:25   55 min left        RM0   
+MNS1145      Farah Nabila binti Zainal    012-9981122    FPBU Office     10:22   52 min left        RM0   
+NBA4102      Aiman Hakim bin Roslan       012-3456781    FST Block A     08:45   OVERSTAY +45 min   RM50  
+PFK3308      Aisyah Humaira binti Yusof   014-8891234    FEM Block B     10:12   42 min left        RM0   
+QRT6091      Luqman Hakim bin Razak       016-7734521    FKAB Lab        10:18   48 min left        RM0   
+VBT8812      Hafizuddin bin Kamarul       019-4482105    Library         09:15   OVERSTAY +15 min   RM50  
+WQP7721      Siti Nurul Huda binti Aziz   013-6612094    Admin Office    09:00   OVERSTAY +30 min   RM50  
+WXY1234      Irfan Darwish bin Halim      018-3347765    FST Block B     10:28   58 min left        RM0   
+
+2. WAITING GATE QUEUE (FIFO: FRONT -> REAR)
+(empty)
+
+3. GATE UNDO STACK (LIFO: TOP -> BOTTOM)
+  [TOP] EXIT_OR_DELETE(DEF9012) @ 10:30 [admitted DT1231]
+        EXIT_OR_DELETE(ABC5678) @ 10:30 [admitted DEF9012]
+        EXIT_OR_DELETE(BKM2041) @ 10:30 [admitted ABC5678]
+        ENTRY_PARKED(WXY1234) @ 10:30
+        ENTRY_PARKED(KLV9083) @ 10:30
+        ENTRY_PARKED(MNS1145) @ 10:30
+        ENTRY_PARKED(QRT6091) @ 10:30
+        ENTRY_PARKED(PFK3308) @ 10:30
+        ENTRY_PARKED(BKM2041) @ 10:30
+        ENTRY_PARKED(JKL5510) @ 10:30
+        ENTRY_PARKED(VBT8812) @ 10:30
+        ENTRY_PARKED(WQP7721) @ 10:30
+        ENTRY_PARKED(NBA4102) @ 10:30
+
+4. ACTIVITY LOG
+  [10:30] System reset (Clock=10:30).
+  [10:30] PARKED NBA4102 (1/10) -> inserted into BST & pushed onto Undo Stack.
+  [10:30] PARKED WQP7721 (2/10) -> inserted into BST & pushed onto Undo Stack.
+  [10:30] PARKED VBT8812 (3/10) -> inserted into BST & pushed onto Undo Stack.
+  [10:30] PARKED JKL5510 (4/10) -> inserted into BST & pushed onto Undo Stack.
+  [10:30] PARKED BKM2041 (5/10) -> inserted into BST & pushed onto Undo Stack.
+  [10:30] PARKED PFK3308 (6/10) -> inserted into BST & pushed onto Undo Stack.
+  [10:30] PARKED QRT6091 (7/10) -> inserted into BST & pushed onto Undo Stack.
+  [10:30] PARKED MNS1145 (8/10) -> inserted into BST & pushed onto Undo Stack.
+  [10:30] PARKED KLV9083 (9/10) -> inserted into BST & pushed onto Undo Stack.
+  [10:30] PARKED WXY1234 (10/10) -> inserted into BST & pushed onto Undo Stack.
+  [10:30] FULL (10/10) -> ABC5678 added to Waiting Queue (position #1).
+  [10:30] FULL (10/10) -> DEF9012 added to Waiting Queue (position #2).
+  [10:30] CSV LOAD (faculty_parking_dataset.csv): Processed: 12 | Parked: 10 | Queued: 2 | Rejected (Full/Dup): 0 | Invalid lines skipped: 0
+  [10:30] FULL (10/10) -> DT1231 added to Waiting Queue (position #3).
+  [10:30] EXITED BKM2041 [Fine: RM0] (10/10) | Auto-admitted ABC5678 from Queue.
+  [10:30] EXITED ABC5678 [Fine: RM0] (10/10) | Auto-admitted DEF9012 from Queue.
+  [10:30] EXITED DEF9012 [Fine: RM0] (10/10) | Auto-admitted DT1231 from Queue.
