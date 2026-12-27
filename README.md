@@ -74,6 +74,6 @@ java -cp out ParkingGuardGUI --smoke-test
 |---|---|---|---|
 | **1** | Nur Insyirah binti Jalalluddin (`1250799`) | Stack (Twist T15) | `src/GateAction.java`, `src/GateUndoStack.java` |
 | **2** | Muhammad Afif Izzul bin Aziz (`1252336`) | Circular Queue (Constraint T15) | `src/WaitingGateQueue.java` |
-| **3** | Muhammad Farid Naufal bin Fadhlullah (`1250493`) | BST & Vehicle Model | `src/VehicleRecord.java`, `src/ParkedVehicleBST.java` |
+| **3** | Muhammad Nabil bin Mohd Asri (`1250550`) | BST & Vehicle Model | `src/VehicleRecord.java`, `src/ParkedVehicleBST.java` |
 | **4** | Muhammad 'Azim bin Mohd Isham (`1250407`) | Signature Feature & Manager | `src/ParkingLotManager.java`, `src/SystemSelfTest.java` |
-| **5** | Muhammad Nabil bin Mohd Asri (`1250550`) | GUI, File I/O & Benchmark | `src/DatasetLoader.java`, `src/ParkingGuardGUI.java`, `src/HandTraceVerifier.java`, `src/BenchmarkExperiment.java` |
+| **5** | Muhammad Farid Naufal bin Fadhlullah (`1250493`) | GUI, File I/O & Benchmark | `src/DatasetLoader.java`, `src/ParkingGuardGUI.java`, `src/HandTraceVerifier.java`, `src/BenchmarkExperiment.java` |

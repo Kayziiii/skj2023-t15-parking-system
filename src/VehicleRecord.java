@@ -2,7 +2,7 @@
  * SKJ2023 Data Structures Group Mini-Project (CLO3)
  * Topic T15: Faculty Car Park Guard Post (Parking Entry & Exit System)
  * Group 10 - Author (Slot 3 - Tree/BST & Model):
- * Muhammad Farid Naufal bin Fadhlullah (1250493)
+ * Muhammad Nabil bin Mohd Asri (1250550)
  */
 
 import java.util.regex.Pattern;
